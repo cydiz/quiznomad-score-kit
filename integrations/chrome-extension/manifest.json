@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "QuizNomad Score Lab (Offline)",
+  "version": "1.0.0",
+  "description": "Zero-permission offline 7-stop score calculator and A vs B comparator for QuizNomad (680-point scoring v2).",
+  "action": {
+    "default_title": "QuizNomad Score Lab",
+    "default_popup": "index.html"
+  },
+  "permissions": [],
+  "host_permissions": []
+}

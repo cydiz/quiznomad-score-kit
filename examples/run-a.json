@@ -1,0 +1,13 @@
+{
+  "label": "Italy Bari-Orecchiette Run",
+  "cityFoodMatch": true,
+  "stops": [
+    { "stop": "Route", "tier": "fixed", "wrongs": 0 },
+    { "stop": "Flag", "tier": "fixed", "wrongs": 0 },
+    { "stop": "City", "tier": "legendary", "wrongs": 0 },
+    { "stop": "Food", "tier": "hidden", "wrongs": 2 },
+    { "stop": "Culture", "tier": "fixed", "wrongs": 0 },
+    { "stop": "Landmark", "tier": "fixed", "wrongs": 0 },
+    { "stop": "Hidden", "tier": "hidden", "wrongs": 0 }
+  ]
+}

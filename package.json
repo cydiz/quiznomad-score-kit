@@ -1,0 +1,49 @@
+{
+  "name": "quiznomad-score-kit",
+  "version": "1.0.0",
+  "description": "Offline 7-stop score calculator, rarity-tier A vs B comparator, and CSV/Markdown recap exporter for QuizNomad (scoring v2 / 680-point scale).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "bin": {
+    "quiznomad-score-kit": "./bin/quiznomad-score-kit.js"
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "index.js",
+    "index.d.ts",
+    "bin/quiznomad-score-kit.js",
+    "examples/",
+    "guides/"
+  ],
+  "scripts": {
+    "test": "node --test test/kit.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://quiznomad.com/scoring",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cydiz/quiznomad-score-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cydiz/quiznomad-score-kit/issues"
+  },
+  "keywords": [
+    "quiznomad",
+    "geography-game",
+    "daily-trivia",
+    "score-calculator",
+    "offline-tool",
+    "csv-export"
+  ]
+}

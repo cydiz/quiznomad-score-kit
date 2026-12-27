@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuizNomad Score Lab — Offline 7-Stop Comparator (680-Point Scale)</title>
+  <meta name="description" content="Free MIT-licensed offline 7-stop score calculator, rarity-tier A minus B comparator, and CSV/Markdown recap exporter for QuizNomad.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="eyebrow">MIT Offline Companion · Scoring v2 (680-Point Scale)</span>
+      <h1>QuizNomad Score Lab &amp; A − B Comparator</h1>
+      <p>Recalculate 7-stop Daily Journeys, test City–Food +30 local matches, inspect ties across different paths, and export CSV or Markdown offline. No network calls or account required.</p>
+      <nav class="nav-pills" aria-label="QuizNomad official links">
+        <a class="primary" href="https://quiznomad.com/daily-geography-game" target="_blank" rel="noopener">Play Daily Journey ↗</a>
+        <a href="https://quiznomad.com/" target="_blank" rel="noopener">QuizNomad Home</a>
+        <a href="https://quiznomad.com/how-to-play" target="_blank" rel="noopener">3-Stop Tutorial</a>
+        <a href="https://quiznomad.com/scoring" target="_blank" rel="noopener">Scoring Rules</a>
+        <a href="https://quiznomad.com/flag-quiz" target="_blank" rel="noopener">Flag Quiz</a>
+        <a href="https://quiznomad.com/world-map-quiz" target="_blank" rel="noopener">World Map Quiz</a>
+        <a href="https://quiznomad.com/food-quiz" target="_blank" rel="noopener">Food Quiz</a>
+        <a href="https://github.com/cydiz/quiznomad-score-kit" target="_blank" rel="noopener">GitHub Source</a>
+      </nav>
+    </header>
+
+    <section class="presets" aria-label="Sample scenarios">
+      <button type="button" id="preset-balanced">Load Sample: 625 vs 680 (-55)</button>
+      <button type="button" id="preset-tie">Load Tie: 595 vs 595 (Different Paths)</button>
+      <button type="button" id="preset-zero">Load Edge: 0 vs 680 (-680)</button>
+    </section>
+
+    <div id="error-box" class="error-box" role="alert"></div>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Run A <small style="font-weight:500;color:#4b5563">Tier · Wrongs</small></h2>
+        <div id="stops-a"></div>
+        <div class="toggles">
+          <label><input type="checkbox" id="a-match"> City + Food Local Match (+30)</label>
+          <label><input type="checkbox" id="a-hint"> Final Stop Hint (-10)</label>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>Run B <small style="font-weight:500;color:#4b5563">Tier · Wrongs</small></h2>
+        <div id="stops-b"></div>
+        <div class="toggles">
+          <label><input type="checkbox" id="b-match"> City + Food Local Match (+30)</label>
+          <label><input type="checkbox" id="b-hint"> Final Stop Hint (-10)</label>
+        </div>
+      </article>
+    </section>
+
+    <section class="summary">
+      <div class="kpis">
+        <div class="kpi">
+          <div class="label">Run A Total</div>
+          <div class="value" id="kpi-a">—</div>
+          <div class="sub" id="kpi-a-sub"></div>
+        </div>
+        <div class="kpi">
+          <div class="label">Run B Total</div>
+          <div class="value" id="kpi-b">—</div>
+          <div class="sub" id="kpi-b-sub"></div>
+        </div>
+        <div class="kpi">
+          <div class="label">Signed Delta (A − B)</div>
+          <div class="value" id="kpi-delta">—</div>
+          <div class="sub" id="kpi-delta-sub"></div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Stop</th>
+            <th>Run A Net</th>
+            <th>Run B Net</th>
+            <th>Delta (A − B)</th>
+          </tr>
+        </thead>
+        <tbody id="diff-rows"></tbody>
+      </table>
+
+      <div class="actions">
+        <button type="button" class="primary" id="btn-csv">Download Comparison CSV</button>
+        <button type="button" class="emerald" id="btn-md">Download Markdown Recap</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Independent MIT-licensed offline companion for <a href="https://quiznomad.com/" target="_blank" rel="noopener">QuizNomad</a>.
+        All scoring rules follow the live <code>scoring v2</code> (680-point) guide at <a href="https://quiznomad.com/scoring" target="_blank" rel="noopener">quiznomad.com/scoring</a>.
+        Also try <a href="https://quiznomad.com/unlimited" target="_blank" rel="noopener">Unlimited Practice</a>,
+        <a href="https://quiznomad.com/rare-answer-game" target="_blank" rel="noopener">Rare Answer Game</a>, and
+        <a href="https://quiznomad.com/capital-quiz" target="_blank" rel="noopener">Capital Cities Quiz</a>.
+      </p>
+    </footer>
+  </main>
+
+  <script src="./kit.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
